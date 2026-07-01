@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Upload IOC Feed</h2>
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-info">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<form method="POST" enctype="multipart/form-data">
+
+    <div class="mb-3">
+
+        <label class="form-label">Choose IOC Feed</label>
+
+        <input
+            class="form-control"
+            type="file"
+            name="file"
+            required>
+
+    </div>
+
+    <button class="btn btn-success">
+        Upload File
+    </button>
+
+</form>
+
+{% endblock %}

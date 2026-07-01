@@ -1,0 +1,16 @@
+body{
+    background:#f5f7fa;
+}
+
+h1{
+    font-weight:bold;
+    color:#1f2937;
+}
+
+.lead{
+    color:#555;
+}
+
+.btn{
+    margin-top:20px;
+}

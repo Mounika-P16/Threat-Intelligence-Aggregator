@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Threat Report</title>
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+
+<body>
+
+<h1>🛡 Threat Intelligence Report</h1>
+
+<div class="card">
+    <h2>Total Indicators</h2>
+    <p>{{ total }}</p>
+</div>
+
+<div class="card">
+    <h2>IOC Types</h2>
+    <ul>
+        {% for k, v in ioc_counts.items() %}
+        <li>{{ k }} : {{ v }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="card">
+    <h2>Risk Levels</h2>
+    <ul>
+        {% for k, v in risk_counts.items() %}
+        <li>{{ k }} : {{ v }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="card danger">
+    <h2>🚨 High Risk Indicators</h2>
+    <ul>
+        {% for i in high_risk %}
+        <li>{{ i }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="card">
+    <h2>Correlation</h2>
+    <p>{{ correlation }}</p>
+</div>
+
+</body>
+</html>

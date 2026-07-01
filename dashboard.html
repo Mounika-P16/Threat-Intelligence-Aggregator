@@ -1,0 +1,300 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Threat Intelligence Dashboard</h2>
+{% if filename %}
+<div class="alert alert-info">
+    <strong>Uploaded File:</strong> {{ filename }}
+</div>
+{% endif %}
+
+<div class="row mb-4">
+
+    <div class="col-md-2">
+        <div class="card text-center border-primary">
+            <div class="card-body">
+                <h5>Total</h5>
+                <h3>{{ stats.total }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-2">
+        <div class="card text-center border-danger">
+            <div class="card-body">
+                <h5>IPs</h5>
+                <h3>{{ stats.ip }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-2">
+        <div class="card text-center border-success">
+            <div class="card-body">
+                <h5>Domains</h5>
+                <h3>{{ stats.domain }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-2">
+        <div class="card text-center border-info">
+            <div class="card-body">
+                <h5>URLs</h5>
+                <h3>{{ stats.url }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-2">
+        <div class="card text-center border-warning">
+            <div class="card-body">
+                <h5>Emails</h5>
+                <h3>{{ stats.email }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-2">
+        <div class="card text-center border-secondary">
+            <div class="card-body">
+                <h5>Hashes</h5>
+                <h3>{{ stats.hash }}</h3>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<h4 class="mb-3">Total Indicators: {{ total }}</h4>
+
+<div class="row mb-4">
+
+    <div class="col-md-6">
+        <input
+            type="text"
+            id="searchBox"
+            class="form-control"
+            placeholder="Search Indicator...">
+    </div>
+
+    <div class="col-md-3">
+        <select id="typeFilter" class="form-select">
+            <option value="">All Types</option>
+            <option value="IP Address">IP Address</option>
+            <option value="Domain">Domain</option>
+            <option value="URL">URL</option>
+            <option value="Email">Email</option>
+            <option value="MD5 Hash">MD5 Hash</option>
+        </select>
+    </div>
+
+</div>
+
+<table class="table table-bordered table-hover" id="iocTable">
+
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>Indicator</th>
+            <th>Type</th>
+        </tr>
+    </thead>
+
+    <tbody id="iocBody">
+
+    {% if indicators and indicators|length > 0 %}
+
+    {% for item in indicators %}
+
+    <tr class="iocRow">
+
+        <td>{{ loop.index }}</td>
+
+        <td>{{ item.indicator }}</td>
+
+        <td class="ioc-type">
+
+            {% if item.type=="IP Address" %}
+            <span class="badge bg-danger">{{ item.type }}</span>
+
+            {% elif item.type=="URL" %}
+            <span class="badge bg-primary">{{ item.type }}</span>
+
+            {% elif item.type=="Domain" %}
+            <span class="badge bg-success">{{ item.type }}</span>
+
+            {% elif item.type=="Email" %}
+            <span class="badge bg-warning text-dark">{{ item.type }}</span>
+
+            {% elif "Hash" in item.type %}
+            <span class="badge bg-secondary">{{ item.type }}</span>
+
+            {% else %}
+            <span class="badge bg-dark">{{ item.type }}</span>
+
+            {% endif %}
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+{% else %}
+
+<tr>
+    <td colspan="3" class="text-center">
+        No Indicators of Compromise (IOCs) found in the uploaded file.
+    </td>
+</tr>
+
+{% endif %}
+
+    </tbody>
+
+</table>
+<hr class="my-5">
+
+<h3>IOC Correlation Results</h3>
+
+<table class="table table-bordered">
+
+    <thead class="table-dark">
+
+        <tr>
+            <th>Indicator</th>
+            <th>Occurrences</th>
+            <th>Severity</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    {% for item in correlation %}
+
+        <tr>
+
+            <td>{{ item.indicator }}</td>
+
+            <td>{{ item.count }}</td>
+
+            <td>
+
+                {% if item.severity=="High" %}
+                <span class="badge bg-danger">High</span>
+
+                {% elif item.severity=="Medium" %}
+                <span class="badge bg-warning text-dark">Medium</span>
+
+                {% else %}
+                <span class="badge bg-success">Low</span>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+<hr class="my-5">
+
+<h3>Download Blocklists</h3>
+
+<div class="row">
+
+    <div class="col-md-4 mb-3">
+        <a href="/download/ip_blocklist.txt" class="btn btn-danger w-100">
+            Download IP Blocklist
+        </a>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <a href="/download/domain_blocklist.txt" class="btn btn-success w-100">
+            Download Domain Blocklist
+        </a>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <a href="/download/url_blocklist.txt" class="btn btn-primary w-100">
+            Download URL Blocklist
+        </a>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <a href="/download/hash_blocklist.txt" class="btn btn-secondary w-100">
+            Download Hash Blocklist
+        </a>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <a href="/download/email_blocklist.txt" class="btn btn-warning w-100">
+            Download Email Blocklist
+        </a>
+    </div>
+
+</div>
+
+<hr class="my-5">
+
+<h3>Threat Intelligence Report</h3>
+
+<div class="row">
+
+    <div class="col-md-12">
+        <a href="/download_report" class="btn btn-dark btn-lg w-100">
+            📄 Download Threat Intelligence Report
+        </a>
+    </div>
+
+</div>
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchBox = document.getElementById("searchBox");
+    const typeFilter = document.getElementById("typeFilter");
+
+    function filterTable() {
+
+        const keyword = searchBox.value.trim().toLowerCase();
+        const selectedType = typeFilter.value.trim().toLowerCase();
+
+        const rows = document.querySelectorAll("#iocBody .iocRow");
+
+        rows.forEach(function (row) {
+
+            const indicator = row.cells[1].textContent.toLowerCase();
+            const type = row.cells[2].textContent.trim().toLowerCase();
+
+            const matchKeyword =
+                keyword === "" || indicator.includes(keyword);
+
+            const matchType =
+                selectedType === "" || type === selectedType;
+
+            if (matchKeyword && matchType) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
+            }
+
+        });
+
+    }
+
+    searchBox.addEventListener("keyup", filterTable);
+    typeFilter.addEventListener("change", filterTable);
+
+});
+
+</script>
+
+{% endblock %}
